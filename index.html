@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marvin M. Martinez — Mechanical Engineering Portfolio</title>
+<meta name="description" content="Marvin M. Martinez — Mechanical Engineering and Physics at MIT. Lunar mission design (NASA RASC-AL 1st place), hands-on machine design, research and teaching.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,7 +20,6 @@
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
-
   html{scroll-behavior:smooth}
 
   body{
@@ -44,297 +44,170 @@
     z-index:0;
   }
 
-  .sheet{
-    position:relative;
-    z-index:1;
-    max-width:var(--maxw);
-    margin:0 auto;
-    padding:0 28px 100px;
-  }
-
+  .sheet{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 28px 100px}
   .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  a{color:var(--dye)}
+
+  /* ---------- top nav ---------- */
+  nav.top{
+    display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:flex-end;
+    padding:22px 0 0;font-family:"JetBrains Mono",monospace;font-size:11px;
+    letter-spacing:.12em;text-transform:uppercase;
+  }
+  nav.top a{color:var(--steel);text-decoration:none}
+  nav.top a:hover{color:var(--dye)}
 
   /* ---------- title block ---------- */
-  .titleblock{
-    border:1.5px solid var(--ink);
-    margin-top:40px;
-    background:rgba(255,255,255,.55);
-  }
-  .tb-main{
-    padding:38px 34px 30px;
-    border-bottom:1.5px solid var(--ink);
-  }
+  .titleblock{border:1.5px solid var(--ink);margin-top:18px;background:rgba(255,255,255,.55)}
+  .tb-main{padding:38px 34px 30px;border-bottom:1.5px solid var(--ink)}
   .eyebrow{
-    font-family:"JetBrains Mono",monospace;
-    font-size:11px;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    color:var(--steel);
-    margin-bottom:18px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--steel);margin-bottom:18px;
   }
   h1{
-    font-family:"Archivo",sans-serif;
-    font-weight:800;
-    font-size:clamp(2.4rem,6.5vw,4.6rem);
-    line-height:.94;
-    letter-spacing:-.03em;
-    text-transform:uppercase;
+    font-family:"Archivo",sans-serif;font-weight:800;
+    font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:.94;letter-spacing:-.03em;text-transform:uppercase;
   }
   h1 .thin{font-weight:400;color:var(--steel)}
-  .lede{
-    margin-top:22px;
-    max-width:52ch;
-    font-size:1.15rem;
-    line-height:1.55;
-    color:#28303a;
+  .lede{margin-top:22px;max-width:58ch;font-size:1.15rem;line-height:1.55;color:#28303a}
+  .actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;text-decoration:none;padding:10px 16px;border:1.5px solid var(--ink);color:var(--ink);
   }
-  .tb-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-  }
-  .tb-cell{
-    padding:14px 18px;
-    border-right:1.5px solid var(--ink);
-    font-family:"JetBrains Mono",monospace;
-    font-size:12px;
-  }
+  .btn.primary{background:var(--dye);border-color:var(--dye);color:#fff}
+  .btn:hover{background:var(--dye-soft);color:var(--dye);border-color:var(--dye)}
+  .tb-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .tb-cell{padding:14px 18px;border-right:1.5px solid var(--ink);font-family:"JetBrains Mono",monospace;font-size:12px}
   .tb-cell:last-child{border-right:none}
   .tb-cell span{
-    display:block;
-    font-size:10px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--steel);
-    margin-bottom:5px;
+    display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:5px;
   }
-  .tb-cell a{color:var(--dye);text-decoration:none;border-bottom:1px solid rgba(31,77,143,.35)}
-  .tb-cell a:hover{border-bottom-color:var(--dye)}
+  .tb-cell a{text-decoration:none;border-bottom:1px solid rgba(31,77,143,.35)}
 
   /* ---------- section heads ---------- */
   .sec-head{
-    display:flex;
-    align-items:baseline;
-    gap:16px;
-    margin:72px 0 30px;
-    padding-bottom:10px;
-    border-bottom:1.5px solid var(--ink);
+    display:flex;align-items:baseline;gap:16px;margin:72px 0 30px;padding-bottom:10px;
+    border-bottom:1.5px solid var(--ink);scroll-margin-top:20px;
   }
-  .sec-head h2{
-    font-family:"Archivo",sans-serif;
-    font-weight:600;
-    font-size:1.05rem;
-    letter-spacing:.16em;
-    text-transform:uppercase;
+  .sec-head h2{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.16em;text-transform:uppercase}
+  .sec-head .count{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--steel);margin-left:auto}
+
+  /* ---------- about ---------- */
+  .about{
+    display:grid;grid-template-columns:1.4fr 1fr;border:1.5px solid var(--ink);background:rgba(255,255,255,.55);
   }
-  .sec-head .count{
-    font-family:"JetBrains Mono",monospace;
-    font-size:11px;
-    color:var(--steel);
-    margin-left:auto;
-  }
+  .about-txt{padding:30px 32px;border-right:1.5px solid var(--ink)}
+  .about-txt p+p{margin-top:14px}
+  .facts{padding:26px 28px;font-family:"JetBrains Mono",monospace;font-size:12px}
+  .facts div{padding:9px 0;border-bottom:1px solid var(--rule)}
+  .facts div:last-child{border-bottom:none}
+  .facts span{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:3px}
 
   /* ---------- project ---------- */
-  .proj{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:0;
-    border:1.5px solid var(--ink);
-    margin-bottom:34px;
-    background:rgba(255,255,255,.55);
+  .proj{border:1.5px solid var(--ink);margin-bottom:34px;background:rgba(255,255,255,.55)}
+  .proj-media{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--ink)}
+  .proj-media.two{grid-template-columns:1fr 1fr}
+  .proj-media figure{border-right:1px dashed var(--rule);margin:0;background:#e9e6df}
+  .proj-media figure:last-child{border-right:none}
+  .proj-media img,.proj-media video{width:100%;height:300px;object-fit:cover;display:block}
+  .proj-media figcaption,.gallery figcaption{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.03em;color:var(--steel);
+    padding:8px 12px;background:rgba(255,255,255,.7);border-top:1px solid var(--rule);
   }
-  .proj.lead{grid-template-columns:1fr}
-
-  .proj-media{
-    border-right:1.5px solid var(--ink);
-    min-height:100%;
-    display:flex;
-    flex-direction:column;
-  }
-  .proj.lead .proj-media{
-    border-right:none;
-    border-bottom:1.5px solid var(--ink);
-    flex-direction:row;
-  }
-
-  /* photo slot */
-  .slot{
-    flex:1;
-    min-height:230px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:26px;
-    background:
-      repeating-linear-gradient(
-        45deg,
-        transparent 0 12px,
-        rgba(93,102,114,.06) 12px 24px
-      );
-    border-right:1px dashed var(--rule);
-  }
-  .proj.lead .slot:last-child{border-right:none}
-  .proj:not(.lead) .slot{border-right:none;border-bottom:1px dashed var(--rule)}
-  .proj:not(.lead) .slot:last-child{border-bottom:none}
-  .slot p{
-    font-family:"JetBrains Mono",monospace;
-    font-size:11px;
-    line-height:1.7;
-    color:var(--steel);
-    letter-spacing:.03em;
-  }
-  .slot code{
-    display:inline-block;
-    margin-top:6px;
-    padding:2px 6px;
-    background:var(--dye-soft);
-    color:var(--dye);
-    border-radius:2px;
-    font-size:10.5px;
-  }
-  .slot img{width:100%;height:100%;object-fit:cover;display:block}
 
   .proj-body{padding:30px 30px 32px}
   .proj-body h3{
-    font-family:"Archivo",sans-serif;
-    font-weight:800;
-    font-size:1.6rem;
-    letter-spacing:-.015em;
-    line-height:1.1;
-    text-transform:uppercase;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-.015em;line-height:1.1;text-transform:uppercase;
   }
   .proj-sub{
-    font-family:"JetBrains Mono",monospace;
-    font-size:11px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--steel);
-    margin-top:8px;
+    font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--steel);margin-top:8px;
   }
   .proj-body p.copy{margin-top:18px;color:#28303a}
+  .proj-body ul.copy{margin:14px 0 0 20px;color:#28303a}
+  .proj-body ul.copy li{margin-top:6px}
 
-  /* dimension-style spec strip */
   .specs{
-    margin-top:22px;
-    border-top:1px solid var(--rule);
-    padding-top:16px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
-    gap:14px 20px;
+    margin-top:22px;border-top:1px solid var(--rule);padding-top:16px;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;
   }
   .spec{font-family:"JetBrains Mono",monospace;font-size:12px}
-  .spec span{
-    display:block;
-    font-size:9.5px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--steel);
-    margin-bottom:4px;
-  }
+  .spec span{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-bottom:4px}
 
-  /* revision note — the failure analysis, framed as a drawing revision */
-  .rev{
-    margin-top:24px;
-    border-left:3px solid var(--dye);
-    background:var(--dye-soft);
-    padding:16px 18px;
-  }
+  /* revision / note box */
+  .rev{margin-top:24px;border-left:3px solid var(--dye);background:var(--dye-soft);padding:16px 18px}
   .rev .tag{
-    font-family:"JetBrains Mono",monospace;
-    font-size:10px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--dye);
-    display:block;
-    margin-bottom:7px;
+    font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dye);display:block;margin-bottom:7px;
   }
   .rev p{font-size:.97rem;line-height:1.55;color:#1e2833}
 
-  /* ---------- secondary list ---------- */
-  .minor{
-    border:1.5px solid var(--ink);
-    background:rgba(255,255,255,.55);
+  /* build log gallery */
+  .gallery-head{
+    margin-top:28px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);
   }
-  .minor-item{
-    display:grid;
-    grid-template-columns:56px 1fr;
-    border-bottom:1px solid var(--rule);
-  }
+  .gallery{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .gallery figure{margin:0;border:1px solid var(--rule);background:#e9e6df}
+  .gallery img{width:100%;height:220px;object-fit:cover;display:block}
+
+  /* split project (media left, text right) */
+  .proj.split{display:grid;grid-template-columns:1fr 1.25fr}
+  .proj.split .proj-media{grid-template-columns:1fr;border-bottom:none;border-right:1.5px solid var(--ink)}
+  .proj.split .proj-media figure{display:flex;flex-direction:column}
+  .proj.split .proj-media img,.proj.split .proj-media video{height:420px}
+  .proj.split + .minor{margin-top:-14px}
+
+  /* ---------- list blocks ---------- */
+  .minor{border:1.5px solid var(--ink);background:rgba(255,255,255,.55)}
+  .minor-item{display:grid;grid-template-columns:56px 1fr;border-bottom:1px solid var(--rule)}
   .minor-item:last-child{border-bottom:none}
-  .minor-num{
-    font-family:"JetBrains Mono",monospace;
-    font-size:11px;
-    color:var(--steel);
-    padding:22px 0 0 16px;
-  }
+  .minor-num{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--steel);padding:22px 0 0 16px}
   .minor-txt{padding:20px 26px 22px}
-  .minor-txt h4{
-    font-family:"Archivo",sans-serif;
-    font-weight:600;
-    font-size:1.02rem;
-    letter-spacing:.01em;
-  }
+  .minor-txt h4{font-family:"Archivo",sans-serif;font-weight:600;font-size:1.02rem;letter-spacing:.01em}
+  .minor-txt .when{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--steel);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
   .minor-txt p{margin-top:7px;font-size:.97rem;color:#333c47}
-  .minor-txt .tools{
-    margin-top:10px;
-    font-family:"JetBrains Mono",monospace;
-    font-size:11px;
-    color:var(--steel);
-  }
+  .minor-txt .tools{margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--steel)}
 
   /* ---------- capability columns ---------- */
-  .caps{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-    border:1.5px solid var(--ink);
-    background:rgba(255,255,255,.55);
-  }
+  .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border:1.5px solid var(--ink);background:rgba(255,255,255,.55)}
   .cap{padding:22px 24px 26px;border-right:1px solid var(--rule)}
   .cap:last-child{border-right:none}
-  .cap h5{
-    font-family:"JetBrains Mono",monospace;
-    font-size:10px;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--dye);
-    margin-bottom:12px;
-  }
+  .cap h5{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dye);margin-bottom:12px}
   .cap ul{list-style:none;font-size:.96rem;line-height:1.85}
 
   /* ---------- footer ---------- */
   footer{
-    margin-top:76px;
-    border-top:1.5px solid var(--ink);
-    padding-top:22px;
-    display:flex;
-    flex-wrap:wrap;
-    gap:14px 34px;
-    align-items:baseline;
-    font-family:"JetBrains Mono",monospace;
-    font-size:12px;
-    color:var(--steel);
+    margin-top:76px;border-top:1.5px solid var(--ink);padding-top:22px;display:flex;flex-wrap:wrap;gap:14px 34px;align-items:baseline;
+    font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--steel);
   }
-  footer a{color:var(--dye);text-decoration:none;border-bottom:1px solid rgba(31,77,143,.35)}
-  footer a:hover{border-bottom-color:var(--dye)}
+  footer a{text-decoration:none;border-bottom:1px solid rgba(31,77,143,.35)}
   footer .grow{margin-left:auto}
 
-  a:focus-visible,.slot:focus-visible{outline:2px solid var(--dye);outline-offset:3px}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--dye);outline-offset:3px}
 
   @media (max-width:820px){
     .tb-grid{grid-template-columns:repeat(2,1fr)}
     .tb-cell:nth-child(2){border-right:none}
     .tb-cell:nth-child(1),.tb-cell:nth-child(2){border-bottom:1.5px solid var(--ink)}
-    .proj,.proj.lead{grid-template-columns:1fr}
-    .proj-media{border-right:none;border-bottom:1.5px solid var(--ink);flex-direction:column}
-    .proj.lead .proj-media{flex-direction:column}
-    .slot{border-right:none;border-bottom:1px dashed var(--rule)}
-    .slot:last-child{border-bottom:none}
+    .about{grid-template-columns:1fr}
+    .about-txt{border-right:none;border-bottom:1.5px solid var(--ink)}
+    .proj-media,.proj-media.two{grid-template-columns:1fr}
+    .proj-media figure{border-right:none;border-bottom:1px dashed var(--rule)}
+    .proj-media figure:last-child{border-bottom:none}
+    .proj-media img{height:260px}
+    .proj.split{grid-template-columns:1fr}
+    .proj.split .proj-media{border-right:none;border-bottom:1.5px solid var(--ink)}
+    .proj.split .proj-media img,.proj.split .proj-media video{height:340px}
+    .gallery{grid-template-columns:1fr 1fr}
+    .gallery img{height:160px}
     .cap{border-right:none;border-bottom:1px solid var(--rule)}
     .cap:last-child{border-bottom:none}
+    .tb-main{padding:30px 22px 26px}
+    .proj-body{padding:24px 20px 26px}
+    .sheet{padding:0 16px 80px}
   }
 
   @media (prefers-reduced-motion:no-preference){
-    .proj,.minor,.caps{animation:rise .5s ease both}
+    .proj,.minor,.caps,.about{animation:rise .5s ease both}
     @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   }
 </style>
@@ -342,48 +215,136 @@
 <body>
 <div class="sheet">
 
+  <nav class="top" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#honors">Honors</a>
+    <a href="files/Marvin_Martinez_CV.pdf">CV</a>
+  </nav>
+
   <!-- ============ TITLE BLOCK ============ -->
-  <div class="titleblock">
+  <header class="titleblock">
     <div class="tb-main">
       <div class="eyebrow mono">Mechanical Engineering &nbsp;/&nbsp; Physics &nbsp;/&nbsp; MIT 2027</div>
       <h1>Marvin M.<br><span class="thin">Martinez</span></h1>
       <p class="lede">
-        I have designed and machined parts, applying physics coursework to hands-on fabrication. Below are a few projects I've worked on.
+        I like understanding why things work, and then making them work, from a lunar mission concept
+        that won 1st place at NASA RASC-AL to a robot I machined part by part.
       </p>
+      <div class="actions">
+        <a class="btn primary" href="files/Marvin_Martinez_CV.pdf">Download CV (PDF)</a>
+        <a class="btn" href="mailto:marvinmn@mit.edu">Email me</a>
+      </div>
     </div>
     <div class="tb-grid">
-      <div class="tb-cell"><span>Focus</span>Design &middot; Mechanisms &middot; Controls</div>
+      <div class="tb-cell"><span>Focus</span>Thermal-fluids &middot; Space &amp; marine systems &middot; Hands-on design</div>
       <div class="tb-cell"><span>Location</span>Cambridge, MA</div>
       <div class="tb-cell"><span>Email</span><a href="mailto:marvinmn@mit.edu">marvinmn@mit.edu</a></div>
-      <div class="tb-cell"><span>Profile</span><a href="https://www.linkedin.com/in/marvin-martinez-278514258/" id="li">LinkedIn →</a></div>
+      <div class="tb-cell"><span>Profile</span><a href="https://www.linkedin.com/in/marvin-martinez-278514258/">LinkedIn →</a></div>
     </div>
+  </header>
+
+  <!-- ============ ABOUT ============ -->
+  <div class="sec-head" id="about">
+    <h2>About</h2>
+    <span class="count mono">Sheet 01</span>
   </div>
 
-  <!-- ============ LEAD PROJECT ============ -->
-  <div class="sec-head">
-    <h2>Selected Work</h2>
-    <span class="count mono">01 / 04</span>
+  <section class="about">
+    <div class="about-txt">
+      <p>
+        I grew up in Cochabamba, Bolivia, where math, physics and astronomy olympiads got me into science.
+        At MIT I study mechanical engineering, with a concentration in ocean engineering, alongside physics.
+      </p>
+      <p>
+        Physics helps me understand what is going on underneath an engineering problem. The shop and team
+        projects are where I learned to make things actually work. Next, I want to go deeper into
+        thermal-fluid systems and hands-on design, work as an engineer, and eventually teach.
+      </p>
+    </div>
+    <div class="facts">
+      <div><span>Degree</span>B.S. Mechanical Engineering &amp; Physics, MIT, May 2027</div>
+      <div><span>GPA</span>4.8 / 5.0</div>
+      <div><span>Recognition</span>NASA RASC-AL 2026, 1st Place (team)</div>
+      <div><span>Olympiads</span>IMO, IOAA, EuPhO, representing Bolivia</div>
+      <div><span>Languages</span>Spanish, English, Norwegian, Latin</div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <div class="sec-head" id="projects">
+    <h2>Engineering &amp; Team Projects</h2>
+    <span class="count mono">Sheet 02</span>
   </div>
 
-  <article class="proj lead">
+  <!-- CHEESEBURGER -->
+  <article class="proj">
     <div class="proj-media">
-      <!-- PHOTO SLOTS -->
-     <div class="slot">
-       <img src="img/robot-full.jpg" alt="Full pit-stop robot">
-     </div>
-
-     <div class="slot">
-       <img src="img/robot-gripper.jpg" alt="Robot nut gripper detail">
-     </div>
-
-<div class="slot">
-  <img src="img/robot-chasis.jpg" alt="Robot chassis mechanism">
-</div>
+      <figure>
+        <img src="img/cheeseburger-presenting.jpg" alt="Marvin presenting the CHEESEBURGER design principles at the NASA RASC-AL Forum" loading="lazy">
+        <figcaption>Presenting at the 2026 RASC-AL Forum</figcaption>
+      </figure>
+      <figure>
+        <img src="img/cheeseburger-team.jpg" alt="The MIT CHEESEBURGER team with their poster and demonstration unit" loading="lazy">
+        <figcaption>The MIT team, poster and demo unit</figcaption>
+      </figure>
+      <figure>
+        <img src="img/cheeseburger-demo.jpg" alt="CHEESEBURGER demonstration unit in front of the project title slide" loading="lazy">
+        <figcaption>Live demonstration unit</figcaption>
+      </figure>
     </div>
+    <div class="proj-body">
+      <h3>CHEESEBURGER: Lunar ISRU Mission</h3>
+      <div class="proj-sub mono">NASA RASC-AL Forum &nbsp;·&nbsp; Jan – Jun 2026 &nbsp;·&nbsp; MIT AeroAstro team &nbsp;·&nbsp; 1st Place</div>
+      <p class="copy">
+        A mission architecture of five independent payloads that would extract and use resources from regolith
+        at the Moon's South Pole, building toward industrial-scale in-situ resource utilization (ISRU).
+        Our team won 1st place at NASA's 2026 RASC-AL Forum and co-presented the concept with a live
+        demonstration unit.
+      </p>
+      <p class="copy"><b>My part: making sure lunar bricks could be trusted.</b></p>
+      <ul class="copy">
+        <li>Defined how the mission's cast-regolith bricks (Moon BRICCSS) should be tested so their reliability
+          compares to Earth-made materials, specifying ASTM-based protocols for compressive strength,
+          impact resistance and thermal conductivity under lunar conditions.</li>
+        <li>Surveyed existing and emerging in-situ inspection technologies and selected the ones best suited
+          to autonomous quality control during the mission, including ultrasonic testing on the ATHLETE rover
+          and X-ray diffraction.</li>
+      </ul>
+      <div class="specs">
+        <div class="spec"><span>Competition</span>NASA RASC-AL 2026</div>
+        <div class="spec"><span>Result</span>1st Place</div>
+        <div class="spec"><span>Role</span>Materials testing &amp; characterization</div>
+        <div class="spec"><span>Output</span>Paper, IEEE proceedings (2027, in press)</div>
+      </div>
+      <div class="rev">
+        <span class="tag mono">Now — RASC-AL 2027</span>
+        <p>I'm on the MIT team for the 2027 competition, working on power and thermal control for a lunar habitat.</p>
+      </div>
+    </div>
+  </article>
 
+  <!-- PIT-STOP ROBOT -->
+  <article class="proj">
+    <div class="proj-media">
+      <figure>
+        <img src="img/pitstop-assembly-top.jpg" alt="Assembled pit-stop robot with hex socket gearbox and Delrin wheel jaws" loading="lazy">
+        <figcaption>Full assembly: socket gearbox and wheel jaws</figcaption>
+      </figure>
+      <figure>
+        <img src="img/pitstop-gearbox-socket.jpg" alt="Laser-cut acrylic gearbox driving a sheet-aluminum hex socket" loading="lazy">
+        <figcaption>3:2 gearbox driving the hex socket</figcaption>
+      </figure>
+      <figure>
+        <img src="img/pitstop-wheel-jaws.jpg" alt="Machined Delrin jaw blocks on threaded rods with pulleys" loading="lazy">
+        <figcaption>Delrin wheel jaws on threaded rods</figcaption>
+      </figure>
+    </div>
     <div class="proj-body">
       <h3>Pit-Stop Robot</h3>
-      <div class="proj-sub mono">2.007 Design &amp; Manufacturing I &nbsp;·&nbsp; Spring 2026 &nbsp;·&nbsp; Individual build</div>
+      <div class="proj-sub mono">2.007 Design &amp; Manufacturing I &nbsp;·&nbsp; Spring 2026 &nbsp;·&nbsp; Individual build &nbsp;·&nbsp; Pappalardo Lab</div>
 
       <p class="copy">
         A Formula-1-themed competition machine built to perform a pit stop: loosen and retighten a wheel nut,
@@ -394,7 +355,7 @@
         The chassis translates fore and aft to clear the wheel. A hexagonal socket driven through a custom
         3:2 acrylic gearbox handles the nut. The wheel itself is caught between two Delrin jaws pulled inward
         by a threaded steel rod on a chain drive. Every part was turned, milled, drilled, threaded, or
-        laser-cut by hand — including turning round stock down to hex profile.
+        laser-cut by hand, including turning round stock down to hex profile.
       </p>
 
       <div class="specs">
@@ -402,7 +363,7 @@
         <div class="spec"><span>Mass budget</span>12 lb</div>
         <div class="spec"><span>Gearbox</span>3:2, laser-cut acrylic</div>
         <div class="spec"><span>Actuation</span>LDO motors, chain drive</div>
-        <div class="spec"><span>Materials</span>Al sheet, Delrin, steel rod</div>
+        <div class="spec"><span>Materials</span>Al sheet, Delrin, acrylic, steel rod</div>
         <div class="spec"><span>CAD</span>Fusion 360</div>
       </div>
 
@@ -416,49 +377,199 @@
           two flat blocks grip a curved tire inefficiently. Both went into the next revision.
         </p>
       </div>
+
+      <div class="gallery-head">Build log</div>
+      <div class="gallery">
+        <figure>
+          <img src="img/pitstop-parts-notebook.jpg" alt="Gearbox parts laid out on a notebook page with a note about broaching the hex shaft" loading="lazy">
+          <figcaption>Plan change: broach the hex shaft instead of turning it</figcaption>
+        </figure>
+        <figure>
+          <img src="img/pitstop-motor-mount-plate.jpg" alt="Aluminum plate drilled for the motor mount" loading="lazy">
+          <figcaption>Drilling the motor mount plate</figcaption>
+        </figure>
+        <figure>
+          <img src="img/pitstop-gearbox-early.jpg" alt="Gearbox before the socket was attached" loading="lazy">
+          <figcaption>Gearbox, before the socket</figcaption>
+        </figure>
+        <figure>
+          <img src="img/pitstop-gearbox-bench-test.jpg" alt="Gearbox spinning the socket on battery power during a bench test" loading="lazy">
+          <figcaption>Bench test on battery power</figcaption>
+        </figure>
+        <figure>
+          <img src="img/pitstop-chassis-drive.jpg" alt="Bare aluminum chassis with two drive servos and wheels" loading="lazy">
+          <figcaption>Sheet-aluminum chassis and drive</figcaption>
+        </figure>
+        <figure>
+          <img src="img/pitstop-side.jpg" alt="Side view of the robot with the gearbox mounted on springs" loading="lazy">
+          <figcaption>Side view, gearbox mounted</figcaption>
+        </figure>
+      </div>
     </div>
   </article>
 
-  <!-- ============ SECONDARY WORK ============ -->
-  <div class="sec-head">
-    <h2>Also Built</h2>
-    <span class="count mono">02–04 / 04</span>
-  </div>
+  <!-- SELF-BALANCING ROBOT -->
+  <article class="proj split">
+    <div class="proj-media">
+      <figure>
+        <video src="video/balancing-robot.mp4" poster="img/balancing-robot-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Two-wheel self-balancing robot holding itself upright"></video>
+        <figcaption>Balancing on its own</figcaption>
+      </figure>
+    </div>
+    <div class="proj-body">
+      <h3>Self-Balancing Robot</h3>
+      <div class="proj-sub mono">2.004 Dynamics &amp; Control II &nbsp;·&nbsp; Spring 2026</div>
+      <p class="copy">
+        A two-wheel robot that keeps itself upright, an inverted pendulum on wheels. I modeled the system and
+        designed and tuned its PID controller in MATLAB/Simulink before moving to hardware. The same course
+        included a precision angular-positioning controller.
+      </p>
+      <div class="specs">
+        <div class="spec"><span>Control</span>PID</div>
+        <div class="spec"><span>Tools</span>MATLAB, Simulink</div>
+        <div class="spec"><span>Plant</span>Inverted pendulum on wheels</div>
+      </div>
+    </div>
+  </article>
 
+  <!-- ALSO BUILT -->
   <div class="minor">
     <div class="minor-item">
-      <div class="minor-num mono">02</div>
+      <div class="minor-num mono">A</div>
       <div class="minor-txt">
         <h4>Line-Following Robot</h4>
+        <div class="when">2.678 Electronics for Mechanical Systems · Fall 2025</div>
         <p>
-          Autonomous line tracker built for Introduction to Electronics — reflectance sensing,
-          circuit assembly and soldering, and control logic written and tuned on the bench.
+          Autonomous line tracker with reflectance sensing, circuit assembly and soldering, and control logic
+          written and tuned on the bench.
         </p>
         <div class="tools mono">Arduino · sensor wiring · soldering</div>
       </div>
     </div>
-
     <div class="minor-item">
-      <div class="minor-num mono">03</div>
-      <div class="minor-txt">
-        <h4>PID Control Systems</h4>
-        <p>
-          Controllers designed and tuned for a one-wheel balancing robot and for precision angular
-          positioning, modeled and validated in simulation before hardware.
-        </p>
-        <div class="tools mono">MATLAB · Simulink · PID tuning</div>
-      </div>
-    </div>
-
-    <div class="minor-item">
-      <div class="minor-num mono">04</div>
+      <div class="minor-num mono">B</div>
       <div class="minor-txt">
         <h4>Skateboard Storage Drawer</h4>
+        <div class="when">Introduction to Design · Team project</div>
         <p>
-          Team project in an introductory design course: a standard drawer unit reworked to hold and
-          release skateboards, taken from concept through fabrication and assembly.
+          A standard drawer unit reworked to hold and release skateboards, taken from concept
+          through fabrication and assembly.
         </p>
         <div class="tools mono">Design for fabrication · team build</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ RESEARCH ============ -->
+  <div class="sec-head" id="research">
+    <h2>Research</h2>
+    <span class="count mono">Sheet 03</span>
+  </div>
+
+  <article class="proj split">
+    <div class="proj-media">
+      <figure>
+        <img src="img/medialab-flexure.jpg" alt="Two cut metal discs: a compliant circular flexure and its counterpart">
+        <figcaption>Circular flexure parts</figcaption>
+      </figure>
+    </div>
+    <div class="proj-body">
+      <h3>Cable-Tension Flexure</h3>
+      <div class="proj-sub mono">MIT Media Lab, Biomechatronics Group &nbsp;·&nbsp; Jan 2026 (IAP)</div>
+      <p class="copy">
+        An octopus-like robotic limb lost position accuracy as its cables pre-tensioned. I designed a circular
+        flexure that measures cable tension through its own deflection, read by an encoder, so the controller
+        can account for it. I began fabricating the flexure before the term ended.
+      </p>
+    </div>
+  </article>
+
+  <div class="minor">
+    <div class="minor-item">
+      <div class="minor-num mono">C</div>
+      <div class="minor-txt">
+        <h4>Black Hole Explorer Mission Simulations</h4>
+        <div class="when">MIT Haystack Observatory · Sep 2023 – Aug 2024; Summer 2025</div>
+        <p>
+          Developed Python simulations of synthetic observations of the black hole M87, modeling atmospheric and
+          instrumental noise for the proposed Black Hole Explorer space mission. Ran large parameter sweeps on MIT's
+          computing cluster to identify the highest-impact telescope configurations. Presented a poster at the
+          American Astronomical Society meeting (January 2025); co-author of the resulting paper in <i>PASP</i> (2026).
+        </p>
+        <div class="tools mono">Python · NumPy/SciPy · HPC (SLURM)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TEACHING ============ -->
+  <div class="sec-head" id="teaching">
+    <h2>Teaching</h2>
+    <span class="count mono">Sheet 04</span>
+  </div>
+
+  <div class="minor">
+    <div class="minor-item">
+      <div class="minor-num mono">T1</div>
+      <div class="minor-txt">
+        <h4>Teaching Assistant, Grader and Tutor, MIT Physics</h4>
+        <div class="when">Fall 2023 – Present</div>
+        <p>
+          Helped students during group problems and problem sessions in Physics I and II, and graded problem sets
+          for Physics II and III, Introduction to Astronomy, Relativity and The Early Universe.
+        </p>
+      </div>
+    </div>
+    <div class="minor-item">
+      <div class="minor-num mono">T2</div>
+      <div class="minor-txt">
+        <h4>Tutor, MIT Undergraduate Advising Center</h4>
+        <div class="when">Fall 2026 – Present</div>
+        <p>Tutoring physics, calculus, differential equations, linear algebra and chemistry, and leading exam review sessions for 18.03 Differential Equations.</p>
+      </div>
+    </div>
+    <div class="minor-item">
+      <div class="minor-num mono">T3</div>
+      <div class="minor-txt">
+        <h4>Volunteer Olympiad Instructor, Bolivia</h4>
+        <div class="when">2019; 2022</div>
+        <p>Taught third graders for math olympiads at Colegio Don Bosco, and later middle school students from across Bolivia for math, physics and astronomy olympiads.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PUBLICATIONS & HONORS ============ -->
+  <div class="sec-head" id="honors">
+    <h2>Publications &amp; Honors</h2>
+    <span class="count mono">Sheet 05</span>
+  </div>
+
+  <div class="minor">
+    <div class="minor-item">
+      <div class="minor-num mono">P1</div>
+      <div class="minor-txt">
+        <h4>Resolving Nearby Supermassive Black Holes with the Black Hole Explorer</h4>
+        <p>Y. Akiyama, K. Akiyama, D. W. Pesce, et al. (including M. N. Martinez), <i>Publications of the Astronomical Society of the Pacific</i>, 2026.
+          <a href="https://doi.org/10.1088/1538-3873/ae9ca4">DOI</a> · <a href="https://arxiv.org/abs/2608.16983">arXiv</a></p>
+      </div>
+    </div>
+    <div class="minor-item">
+      <div class="minor-num mono">P2</div>
+      <div class="minor-txt">
+        <h4>An Actionable Framework for Developing Industrial-Scale ISRU on the Lunar South Pole</h4>
+        <p>C. Meza, E. Romero, L. McKinney, et al. (including M. Martinez), IEEE conference proceedings, 2027 (in press).</p>
+      </div>
+    </div>
+    <div class="minor-item">
+      <div class="minor-num mono">H</div>
+      <div class="minor-txt">
+        <h4>Honors</h4>
+        <p>
+          NASA RASC-AL Forum, 1st Place with the CHEESEBURGER team (2026) ·
+          International Olympiad on Astronomy and Astrophysics, Bronze Medal (2021) ·
+          International Mathematical Olympiad, four Honorable Mentions (2020–2023) ·
+          European Physics Olympiad, Bronze Medal (2021) ·
+          Latin American Astronomy &amp; Aeronautics Olympiad, two Gold and one Silver (2020–2022)
+        </p>
       </div>
     </div>
   </div>
@@ -513,9 +624,9 @@
   <footer>
     <div>Marvin M. Martinez</div>
     <div><a href="mailto:marvinmn@mit.edu">marvinmn@mit.edu</a></div>
-    <div><a href="#" id="li2">LinkedIn</a></div>
-    <div><a href="#" id="gh">GitHub</a></div>
-    <div class="grow mono">Sheet 1 of 1 · Rev. 2026</div>
+    <div><a href="https://www.linkedin.com/in/marvin-martinez-278514258/">LinkedIn</a></div>
+    <div><a href="files/Marvin_Martinez_CV.pdf">CV (PDF)</a></div>
+    <div class="grow mono">Sheet 1 of 1 · Rev. B · 2026</div>
   </footer>
 
 </div>
