@@ -141,6 +141,10 @@
   }
   .rev p{font-size:.97rem;line-height:1.55;color:#1e2833}
 
+  .proj-media.plots{grid-template-columns:1.19fr 1.98fr;background:#fff}
+  .proj-media.plots figure{background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+  .proj-media.plots video{height:auto;aspect-ratio:auto;object-fit:contain}
+
   /* build log gallery */
   .gallery-head{
     margin-top:28px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);
@@ -190,7 +194,7 @@
     .tb-cell:nth-child(1),.tb-cell:nth-child(2){border-bottom:1.5px solid var(--ink)}
     .about{grid-template-columns:1fr}
     .about-txt{border-right:none;border-bottom:1.5px solid var(--ink)}
-    .proj-media,.proj-media.two{grid-template-columns:1fr}
+    .proj-media,.proj-media.two,.proj-media.plots{grid-template-columns:1fr}
     .proj-media figure{border-right:none;border-bottom:1px dashed var(--rule)}
     .proj-media figure:last-child{border-bottom:none}
     .proj-media img{height:260px}
@@ -469,8 +473,8 @@
   <article class="proj split">
     <div class="proj-media">
       <figure>
-        <img src="img/medialab-flexure.jpg" alt="Two cut metal discs: a compliant circular flexure and its counterpart">
-        <figcaption>Circular flexure parts</figcaption>
+        <img src="img/medialab-flexure.jpg" alt="Laser-cut circular flexure with radial spokes, next to the offcut piece removed from it">
+        <figcaption>Laser-cut flexure (left) and its offcut (right)</figcaption>
       </figure>
     </div>
     <div class="proj-body">
@@ -484,22 +488,38 @@
     </div>
   </article>
 
-  <div class="minor">
-    <div class="minor-item">
-      <div class="minor-num mono">C</div>
-      <div class="minor-txt">
-        <h4>Black Hole Explorer Mission Simulations</h4>
-        <div class="when">MIT Haystack Observatory · Sep 2023 – Aug 2024; Summer 2025</div>
-        <p>
-          Developed Python simulations of synthetic observations of the black hole M87, modeling atmospheric and
-          instrumental noise for the proposed Black Hole Explorer space mission. Ran large parameter sweeps on MIT's
-          computing cluster to identify the highest-impact telescope configurations. Presented a poster at the
-          American Astronomical Society meeting (January 2025); co-author of the resulting paper in <i>PASP</i> (2026).
-        </p>
-        <div class="tools mono">Python · NumPy/SciPy · HPC (SLURM)</div>
+  <article class="proj">
+    <div class="proj-media plots">
+      <figure>
+        <video src="video/bhex-uv-coverage.mp4" poster="img/bhex-uv-coverage-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated simulated (u,v) coverage of the ground array plus the Black Hole Explorer"></video>
+        <figcaption>Simulated (u,v) coverage over an observation: ground baselines (gray), BHEX at 105 and 314&nbsp;GHz</figcaption>
+      </figure>
+      <figure>
+        <video src="video/bhex-radplot.mp4" poster="img/bhex-radplot-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Animated plot of simulated flux density against baseline length"></video>
+        <figcaption>Simulated visibility amplitude vs. baseline length, with noise</figcaption>
+      </figure>
+    </div>
+    <div class="proj-body">
+      <h3>Black Hole Explorer Simulations</h3>
+      <div class="proj-sub mono">MIT Haystack Observatory &nbsp;·&nbsp; Sep 2023 – Aug 2024; Summer 2025</div>
+      <p class="copy">
+        The Black Hole Explorer (BHEX) is a proposed space mission that would add an orbiting telescope to the Event
+        Horizon Telescope, reaching baselines far longer than Earth allows. I wrote Python simulations of synthetic
+        observations of M87 with a 30+ station ground array plus BHEX, modeling atmospheric and instrumental noise,
+        and ran large parameter sweeps on MIT's computing cluster to find which telescope configurations matter most.
+      </p>
+      <p class="copy">
+        Presented a poster at the American Astronomical Society meeting (January 2025); co-author of the resulting
+        paper in <i>PASP</i> (2026).
+      </p>
+      <div class="specs">
+        <div class="spec"><span>Target</span>M87</div>
+        <div class="spec"><span>Frequencies</span>105 &amp; 314 GHz</div>
+        <div class="spec"><span>Tools</span>Python, NumPy/SciPy</div>
+        <div class="spec"><span>Compute</span>HPC cluster (SLURM)</div>
       </div>
     </div>
-  </div>
+  </article>
 
   <!-- ============ TEACHING ============ -->
   <div class="sec-head" id="teaching">
