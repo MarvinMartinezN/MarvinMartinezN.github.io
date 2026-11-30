@@ -145,6 +145,9 @@
   .proj-media.plots figure{background:#fff;display:flex;flex-direction:column;justify-content:space-between}
   .proj-media.plots video{height:auto;aspect-ratio:auto;object-fit:contain}
 
+  .proj.split.portrait{grid-template-columns:.62fr 1.38fr}
+  .proj.split.portrait .proj-media video{height:560px}
+
   /* build log gallery */
   .gallery-head{
     margin-top:28px;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--steel);
@@ -201,6 +204,8 @@
     .proj.split{grid-template-columns:1fr}
     .proj.split .proj-media{border-right:none;border-bottom:1.5px solid var(--ink)}
     .proj.split .proj-media img,.proj.split .proj-media video{height:340px}
+    .proj.split.portrait{grid-template-columns:1fr}
+    .proj.split.portrait .proj-media video{height:520px}
     .gallery{grid-template-columns:1fr 1fr}
     .gallery img{height:160px}
     .cap{border-right:none;border-bottom:1px solid var(--rule)}
@@ -359,7 +364,7 @@
         The chassis translates fore and aft to clear the wheel. A hexagonal socket driven through a custom
         3:2 acrylic gearbox handles the nut. The wheel itself is caught between two Delrin jaws pulled inward
         by a threaded steel rod on a chain drive. Every part was turned, milled, drilled, threaded, or
-        laser-cut by hand, including turning round stock down to hex profile.
+        laser-cut by hand, including broaching the hex profile instead of turning it.
       </p>
 
       <div class="specs">
@@ -436,22 +441,33 @@
     </div>
   </article>
 
+  <!-- LINE FOLLOWER -->
+  <article class="proj split portrait">
+    <div class="proj-media">
+      <figure>
+        <video src="video/line-follower.mp4" poster="img/line-follower-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Line-following robot driving along a black-tape course with loops, gaps and forks"></video>
+        <figcaption>A run on the course track (2× speed)</figcaption>
+      </figure>
+    </div>
+    <div class="proj-body">
+      <h3>Line-Following Robot</h3>
+      <div class="proj-sub mono">2.678 Electronics for Mechanical Systems &nbsp;·&nbsp; Fall 2025</div>
+      <p class="copy">
+        An autonomous robot that follows a black line through curves, gaps, forks and loops. I assembled and
+        soldered the circuits, wired the reflectance sensors, and wrote and tuned the control logic on the bench.
+      </p>
+      <div class="specs">
+        <div class="spec"><span>Sensing</span>Reflectance array</div>
+        <div class="spec"><span>Controller</span>Arduino</div>
+        <div class="spec"><span>Skills</span>Circuits, soldering, tuning</div>
+      </div>
+    </div>
+  </article>
+
   <!-- ALSO BUILT -->
   <div class="minor">
     <div class="minor-item">
       <div class="minor-num mono">A</div>
-      <div class="minor-txt">
-        <h4>Line-Following Robot</h4>
-        <div class="when">2.678 Electronics for Mechanical Systems · Fall 2025</div>
-        <p>
-          Autonomous line tracker with reflectance sensing, circuit assembly and soldering, and control logic
-          written and tuned on the bench.
-        </p>
-        <div class="tools mono">Arduino · sensor wiring · soldering</div>
-      </div>
-    </div>
-    <div class="minor-item">
-      <div class="minor-num mono">B</div>
       <div class="minor-txt">
         <h4>Skateboard Storage Drawer</h4>
         <div class="when">2.00 Introduction to Design · Fall 2024 · Team project</div>
@@ -605,6 +621,7 @@
       <h5>Machining</h5>
       <ul>
         <li>Lathe — turning, threading</li>
+        <li>Broaching</li>
         <li>Mill</li>
         <li>Drill press, band saw</li>
         <li>Laser cutter</li>
