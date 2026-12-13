@@ -157,6 +157,11 @@
   .gallery img{width:100%;height:220px;object-fit:cover;display:block}
 
   /* split project (media left, text right) */
+  .proj-media.figs{background:#fff}
+  .proj-media.figs figure{background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+  .proj-media.figs img{height:auto;object-fit:contain}
+  .proj-media.figs.c3{grid-template-columns:1.45fr 1fr 1fr}
+  .proj-media.figs.c2{grid-template-columns:1.1fr 1fr}
   .proj.split{display:grid;grid-template-columns:1fr 1.25fr}
   .proj.split .proj-media{grid-template-columns:1fr;border-bottom:none;border-right:1.5px solid var(--ink)}
   .proj.split .proj-media figure{display:flex;flex-direction:column}
@@ -197,7 +202,7 @@
     .tb-cell:nth-child(1),.tb-cell:nth-child(2){border-bottom:1.5px solid var(--ink)}
     .about{grid-template-columns:1fr}
     .about-txt{border-right:none;border-bottom:1.5px solid var(--ink)}
-    .proj-media,.proj-media.two,.proj-media.plots{grid-template-columns:1fr}
+    .proj-media,.proj-media.two,.proj-media.plots,.proj-media.figs.c3,.proj-media.figs.c2{grid-template-columns:1fr}
     .proj-media figure{border-right:none;border-bottom:1px dashed var(--rule)}
     .proj-media figure:last-child{border-bottom:none}
     .proj-media img{height:260px}
@@ -537,6 +542,79 @@
     </div>
   </article>
 
+  <article class="proj">
+    <div class="proj-media figs c3">
+      <figure>
+        <img src="img/clusters-ngc6811-frame.jpg" alt="Calibrated 120-second r-band frame of the open cluster NGC 6811, dark stars on a white background">
+        <figcaption>NGC 6811, a 120&nbsp;s r&prime; frame from the Wallace Observatory</figcaption>
+      </figure>
+      <figure>
+        <img src="img/clusters-m39-cmd.jpg" alt="Color-magnitude diagram of M39 members with the best-fit PARSEC isochrone and its uncertainty band">
+        <figcaption>M39: members and the best-fit isochrone</figcaption>
+      </figure>
+      <figure>
+        <img src="img/clusters-ngc6811-cmd.jpg" alt="Color-magnitude diagram of NGC 6811 members with the best-fit PARSEC isochrone, showing the turnoff and red giants">
+        <figcaption>NGC 6811: turnoff and red giants pin the age</figcaption>
+      </figure>
+    </div>
+    <div class="proj-body">
+      <h3>Ages of Two Star Clusters</h3>
+      <div class="proj-sub mono">12.410 Observational Techniques of Optical Astronomy &nbsp;·&nbsp; Fall 2026</div>
+      <p class="copy">
+        Stars in a cluster are born together, so the point where they leave the main sequence tells the cluster's
+        age. I imaged the open clusters M39 and NGC 6811 in three filters over three nights with MIT's 0.36&nbsp;m
+        teaching telescopes, and wrote a Python pipeline for calibration, astrometry and photometry of 227 frames,
+        calibrated against Gaia DR3. I picked cluster members from Gaia motions and parallaxes and fit stellar
+        isochrones with MCMC, with a budget for the main systematic errors.
+      </p>
+      <p class="copy">
+        NGC 6811 came out at 1.10&nbsp;(+0.19/&minus;0.17)&nbsp;Gyr, within 0.3&sigma; of its ages from an eclipsing
+        binary and from stellar rotation, which validated the method. M39 came out at
+        266&nbsp;(+213/&minus;139)&nbsp;Myr; it has no evolved stars, so its age rests on a handful of bright members.
+        I wrote the results up as a single-author, journal-style paper.
+      </p>
+      <div class="specs">
+        <div class="spec"><span>Telescopes</span>0.36 m C14, Wallace Obs.</div>
+        <div class="spec"><span>Data</span>227 frames, u&prime;g&prime;r&prime;</div>
+        <div class="spec"><span>Methods</span>Photometry, Gaia, MCMC</div>
+        <div class="spec"><span>Tools</span>Python, photutils</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="proj-media figs c2">
+      <figure>
+        <img src="img/cooling-setup.jpg" alt="Diagram of the setup: a fan blowing across the open mouth of an insulated bottle of hot water, with three temperature probes at different depths and one in room air">
+        <figcaption>Setup: fan, insulated bottle, four temperature probes</figcaption>
+      </figure>
+      <figure>
+        <img src="img/cooling-heff-vs-speed.jpg" alt="Effective heat-transfer coefficient against air speed for open water and for water with an oil layer, each with a least-squares line and 95% confidence band">
+        <figcaption>Effective heat-transfer coefficient vs. air speed</figcaption>
+      </figure>
+    </div>
+    <div class="proj-body">
+      <h3>Blowing on Hot Drinks</h3>
+      <div class="proj-sub mono">2.671 Measurement and Instrumentation &nbsp;·&nbsp; Fall 2026</div>
+      <p class="copy">
+        Does blowing on tea or soup really cool it faster, and by how much? I ran twelve 20-minute trials with hot
+        water, with and without a thin oil layer on top, under a fan at 0, ~5 and ~6.5&nbsp;m/s, logging four
+        temperature probes and measuring the air speed with an anemometer. Fitting a lumped-capacitance model to
+        each run gave an effective heat-transfer coefficient with a 95% uncertainty budget.
+      </p>
+      <p class="copy">
+        Wind raised the coefficient 3.6&times; for plain water and 2.6&times; with oil, and the oil layer slowed
+        cooling 4&ndash;5&times;, probably because it stops the water from evaporating.
+      </p>
+      <div class="specs">
+        <div class="spec"><span>Runs</span>12 &times; 20 min</div>
+        <div class="spec"><span>Sensors</span>4 temp. probes, anemometer</div>
+        <div class="spec"><span>Model</span>Lumped capacitance</div>
+        <div class="spec"><span>Analysis</span>Curve fitting, 95% CI</div>
+      </div>
+    </div>
+  </article>
+
   <!-- ============ TEACHING ============ -->
   <div class="sec-head" id="teaching">
     <h2>Teaching</h2>
@@ -560,7 +638,7 @@
       <div class="minor-txt">
         <h4>Tutor, MIT Undergraduate Advising Center</h4>
         <div class="when">Fall 2026 – Present</div>
-        <p>Tutoring physics, calculus, differential equations, linear algebra and chemistry, and leading exam review sessions for 18.03 Differential Equations.</p>
+        <p>Tutoring physics, calculus, differential equations, linear algebra and chemistry. Led exam review sessions for 18.03 (Differential Equations) and 8.012 (Physics I), and a final exam review for 8.021 (Physics II).</p>
       </div>
     </div>
     <div class="minor-item">
